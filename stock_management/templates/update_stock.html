@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+  body {
+    background-color: #f8f9fa;
+  }
+  .custom-card {
+    border-radius: 15px;
+  }
+  input[type="number"] {
+    max-width: 100px;
+    margin: 0 auto;
+  }
+  .table td, .table th {
+    vertical-align: middle;
+  }
+</style>
+
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="card shadow-lg custom-card">
+        <div class="card-header bg-primary text-white text-center rounded-top">
+          <h3 class="mb-0"><i class="bi bi-box-seam-fill me-2"></i>Update Product Stock</h3>
+        </div>
+        <div class="card-body">
+          <form method="POST">
+            <div class="table-responsive">
+              <table class="table table-bordered table-hover text-center align-middle">
+                <thead class="table-secondary">
+                  <tr>
+                    <th>Product</th>
+                    <th>Current Stock</th>
+                    <th>Update Stock</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for product in products %}
+                  <tr>
+                    <td class="fw-semibold">{{ product.name }}</td>
+                    <td>{{ product.stock }}</td>
+                    <td>
+                      <input type="number" name="stock_{{ product.id }}" value="{{ product.stock }}" min="0"
+                             class="form-control form-control-sm rounded-pill shadow-sm text-center">
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            <div class="text-end mt-4">
+              <button type="submit" class="btn btn-success btn-lg px-4 rounded-pill shadow">
+                <i class="bi bi-upload me-1"></i> Update Stock
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,78 @@
+{% extends "./base.html" %}
+
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row d-flex justify-content-center">
+                        <div class="col-9">
+                            <p class="text-dark mb-0 fw-semibold">Total Products</p>    
+                            <h4 class="mt-2 mb-0 fs-20" id='totalProducts'>{{ total_products }}</h4>  
+                        </div><!--end col-->
+                        <div class="col-3 align-self-center">
+                            <div class="d-flex justify-content-center align-items-center thumb-lg bg-soft-secondary rounded-circle mx-auto">
+                                <i class="icofont-box align-self-center mb-0 text-secondary"></i>
+
+                            </div>
+                        </div><!--end col-->
+                    </div><!--end row-->
+                </div><!--end card-body--> 
+            </div><!--end card--> 
+        </div><!--end col-->
+        <div class="col-md-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row d-flex justify-content-center">
+                        <div class="col-9">
+                            <p class="text-dark mb-0 fw-semibold">Out of stock Products</p>      
+                            <h4 class="mt-2 mb-0 fs-20"  id='outOfStockProducts'>{{ out_of_stock }}</h4>  
+                        </div><!--end col-->
+                        <div class="col-3 align-self-center">
+                            <div class="d-flex justify-content-center align-items-center thumb-lg bg-soft-danger rounded-circle mx-auto">
+                                <i class="icofont-ban align-self-center mb-0 text-danger"></i>
+                            </div>
+                        </div><!--end col-->
+                    </div><!--end row-->
+                </div><!--end card-body--> 
+            </div><!--end card-->
+        </div><!--end col-->
+        <div class="col-md-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row d-flex justify-content-center">
+                        <div class="col-9">
+                            <p class="text-dark mb-0 fw-semibold">Most Selling Product</p>
+                            <h4 class="mt-2 mb-0 fs-20" id='mostSellingProducts'> <span class=" text-dark mb-0 fw-semibold" >{{ most_selling_product.name if most_selling_product else 'N/A' }}</span> </h4>                                   
+                        </div><!--end col-->
+                        <div class="col-3 align-self-center">
+                            <div class="d-flex justify-content-center align-items-center thumb-lg bg-soft-warning rounded-circle mx-auto">
+                                <i class="icofont-sale-discount align-self-center mb-0 text-warning"></i>
+                            </div>
+                        </div><!--end col-->
+                    </div><!--end row-->
+                </div><!--end card-body--> 
+            </div><!--end card-->
+        </div><!--end col-->
+        <div class="col-md-6 col-lg-3">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row d-flex justify-content-center">
+                        <div class="col-9">
+                            <p class="text-dark mb-0 fw-semibold">Products in Order</p>
+                            <h4 class="mt-2 mb-0 fs-20" id='productsOrders'> <span class=" text-dark mb-0 fw-semibold">{{ total_orders }}</span> </h4>                                                 
+                        </div><!--end col-->
+                        <div class="col-3 align-self-center">
+                            <div class="d-flex justify-content-center align-items-center thumb-lg bg-soft-blue rounded-circle mx-auto">
+                                <i class="icofont-cart align-self-center mb-0 text-blue"></i>
+                            </div>
+                        </div><!--end col-->
+                    </div><!--end row-->
+                </div><!--end card-body--> 
+            </div><!--end card-->                      
+        </div> <!--end col--> 
+    </div><!--end row-->
+
+                                        
+{% endblock %}

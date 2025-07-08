@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5" style="max-width: 800px;">
+    <h2 class="mb-4">Menu Items</h2>
+
+    <div class="table-responsive">
+        <table class="table table-striped table-bordered align-middle">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Image</th>
+                    <th style="width: 180px;">Modify Products</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for product in orders %}
+                <tr>
+                    <td>{{ product.id }}</td>
+                    <td>{{ product.product_name }}</td>
+                    <td>{{ product.price }}</td>
+                    <td>{{ product.quantity }}</td>
+                    <td class="text-center">
+                        {% if product.image %}
+                            <img src="{{ url_for('static', filename='uploads/' + product.image) }}" 
+                                 alt="{{ product.product_name }}" 
+                                 style="width: 80px; height: 80px; object-fit: cover;"
+                                 onerror="this.onerror=null; this.src='/static/uploads/product-placeholder.png';">
+                        {% else %}
+                            <div class="text-muted">
+                                <i class="fas fa-image fa-2x"></i>
+                                <span class="d-block">No image</span>
+                            </div>
+                        {% endif %}
+                    </td>                    <td class="text-center">
+                        
+                        
+                        <!-- Delete Button -->
+                        <form action="{{ url_for('order.delete_order', id=product.id) }}" method="GET" class="d-inline-block">
+                            <button type="submit" class="btn btn-sm btn-danger" 
+                                    onclick="return confirm('Are you sure you want to delete this item?');">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

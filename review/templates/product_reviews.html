@@ -1,0 +1,14 @@
+<h3>Customer Reviews for {{ product_name }}</h3>
+{% if reviews %}
+    <ul class="list-group mb-4">
+        {% for review in reviews %}
+        <li class="list-group-item">
+            <strong>{{ review.customer_name }}</strong> — Rating: {{ review.rating }}/5<br>
+            {{ review.comment }}<br>
+            <small class="text-muted">{{ review.date.strftime('%d/%m/%Y') }}</small>
+        </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No reviews yet for this product.</p>
+{% endif %}

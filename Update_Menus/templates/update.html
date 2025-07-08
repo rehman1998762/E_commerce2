@@ -1,0 +1,191 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Update Menus</h2>
+    <form method="POST" enctype="multipart/form-data" action="{{ url_for('update_menus.update_menus') }}">
+        <!-- CSRF Token (if using Flask-WTF) -->
+
+        <div class="mb-3">
+            <label>Domain</label>
+            <input type="text" name="domain" class="form-control" value="{{ settings.domain if settings else '' }}">
+        </div>
+
+        <div class="mb-3">
+            <label>Company Name</label>
+            <input type="text" name="company_name" class="form-control" value="{{ settings.company_name if settings else '' }}">
+        </div>
+
+        <hr>
+        <h4>Banners</h4>
+        <div id="banner-section">
+            {% if settings and settings.banners %}
+                {% for banner in settings.banners %}
+                <div class="banner-row mb-4 border rounded p-3">
+                    <div class="mb-2">
+                        <label>Title</label>
+                        <input type="text" name="banner_title[]" class="form-control" value="{{ banner.title }}" required>
+                    </div>
+                    <div class="mb-2">
+                        <label>Description</label>
+                        <textarea name="banner_description[]" class="form-control">{{ banner.description }}</textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label>Banner Image</label>
+                        <input type="file" name="banner_image[]" class="form-control-file">
+                        <p class="text-muted">Current: <img src="{{ url_for('static', filename='uploads/' + banner.image) }}" height="60"></p>
+                    </div>
+                    <div class="mb-2">
+                        <label>Sweeper</label>
+                        <input type="text" name="banner_sweeper[]" class="form-control" value="{{ banner.sweeper }}">
+                    </div>
+                    <div class="mb-2">
+                        <label>Footer</label>
+                        <input type="text" name="banner_footer[]" class="form-control" value="{{ banner.footer }}">
+                    </div>
+                    <button type="button" class="btn btn-danger mt-2 remove-banner">Remove</button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="banner-row mb-4 border rounded p-3">
+                    <div class="mb-2">
+                        <label>Title</label>
+                        <input type="text" name="banner_title[]" class="form-control" required>
+                    </div>
+                    <div class="mb-2">
+                        <label>Description</label>
+                        <textarea name="banner_description[]" class="form-control"></textarea>
+                    </div>
+                    <div class="mb-2">
+                        <label>Banner Image</label>
+                        <input type="file" name="banner_image[]" class="form-control-file" required>
+                    </div>
+                    <div class="mb-2">
+                        <label>Sweeper</label>
+                        <input type="text" name="banner_sweeper[]" class="form-control">
+                    </div>
+                    <div class="mb-2">
+                        <label>Footer</label>
+                        <input type="text" name="banner_footer[]" class="form-control">
+                    </div>
+                    <button type="button" class="btn btn-danger mt-2 remove-banner">Remove</button>
+                </div>
+            {% endif %}
+        </div>
+        <button type="button" class="btn btn-primary mb-4" id="add-banner">Add Another Banner</button>
+
+        <hr>
+        <h4>Main Menu & Submenus</h4>
+        <div id="menu-section">
+            {% if main_menus %}
+                {% for i, main_menu in enumerate(main_menus) %}
+                <div class="menu-group mb-3 border rounded p-3">
+                    <input type="text" name="main_menu[]" class="form-control mb-2" placeholder="Main Menu Name" value="{{ main_menu.name }}" required>
+                    <div class="submenu-list">
+                        {% for submenu in main_menu.submenus %}
+                        <input type="text" name="sub_menu_{{ i }}[]" class="form-control mb-2" placeholder="Submenu Name" value="{{ submenu.name }}" required>
+                        {% endfor %}
+                    </div>
+                    <button type="button" class="btn btn-secondary add-submenu" data-index="{{ i }}">Add Submenu</button>
+                    <button type="button" class="btn btn-danger mt-2 remove-menu">Remove Main Menu</button>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="menu-group mb-3 border rounded p-3">
+                    <input type="text" name="main_menu[]" class="form-control mb-2" placeholder="Main Menu Name" required>
+                    <div class="submenu-list">
+                        <input type="text" name="sub_menu_0[]" class="form-control mb-2" placeholder="Submenu 1" required>
+                    </div>
+                    <button type="button" class="btn btn-secondary add-submenu" data-index="0">Add Submenu</button>
+                    <button type="button" class="btn btn-danger mt-2 remove-menu">Remove Main Menu</button>
+                </div>
+            {% endif %}
+        </div>
+        <button type="button" class="btn btn-primary mt-2" id="add-main-menu">Add Main Menu</button>
+
+        <hr>
+        <button type="submit" class="btn btn-success">Save</button>
+    </form>
+</div>
+
+<!-- JavaScript for dynamic banners and menus -->
+<script>
+document.getElementById('add-banner').addEventListener('click', function () {
+    let bannerSection = document.getElementById('banner-section');
+
+    let bannerCount = bannerSection.querySelectorAll('.banner-row').length;
+
+    let bannerTemplate = `
+    <div class="banner-row mb-4 border rounded p-3">
+        <div class="mb-2">
+            <label>Title</label>
+            <input type="text" name="banner_title[]" class="form-control" required>
+        </div>
+        <div class="mb-2">
+            <label>Description</label>
+            <textarea name="banner_description[]" class="form-control"></textarea>
+        </div>
+        <div class="mb-2">
+            <label>Banner Image</label>
+            <input type="file" name="banner_image[]" class="form-control-file" required>
+        </div>
+        <div class="mb-2">
+            <label>Sweeper</label>
+            <input type="text" name="banner_sweeper[]" class="form-control">
+        </div>
+        <div class="mb-2">
+            <label>Footer</label>
+            <input type="text" name="banner_footer[]" class="form-control">
+        </div>
+        <button type="button" class="btn btn-danger mt-2 remove-banner">Remove</button>
+    </div>`;
+
+    bannerSection.insertAdjacentHTML('beforeend', bannerTemplate);
+});
+
+// Remove banner row
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-banner')) {
+        e.target.closest('.banner-row').remove();
+    }
+});
+
+// Add new main menu group
+document.getElementById('add-main-menu').addEventListener('click', function () {
+    let menuSection = document.getElementById('menu-section');
+    let mainMenuCount = menuSection.querySelectorAll('.menu-group').length;
+    let menuTemplate = `
+    <div class="menu-group mb-3 border rounded p-3">
+        <input type="text" name="main_menu[]" class="form-control mb-2" placeholder="Main Menu Name" required>
+        <div class="submenu-list">
+            <input type="text" name="sub_menu_${mainMenuCount}[]" class="form-control mb-2" placeholder="Submenu 1" required>
+        </div>
+        <button type="button" class="btn btn-secondary add-submenu" data-index="${mainMenuCount}">Add Submenu</button>
+        <button type="button" class="btn btn-danger mt-2 remove-menu">Remove Main Menu</button>
+    </div>`;
+    menuSection.insertAdjacentHTML('beforeend', menuTemplate);
+});
+
+// Add submenu input to a main menu group
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('add-submenu')) {
+        let index = e.target.getAttribute('data-index');
+        let submenuList = e.target.previousElementSibling;
+        let newSubmenuInput = document.createElement('input');
+        newSubmenuInput.type = 'text';
+        newSubmenuInput.name = `sub_menu_${index}[]`;
+        newSubmenuInput.placeholder = 'Submenu Name';
+        newSubmenuInput.className = 'form-control mb-2';
+        newSubmenuInput.required = true;
+        submenuList.appendChild(newSubmenuInput);
+    }
+});
+
+// Remove main menu group
+document.addEventListener('click', function (e) {
+    if (e.target.classList.contains('remove-menu')) {
+        e.target.closest('.menu-group').remove();
+    }
+});
+</script>
+{% endblock %}
